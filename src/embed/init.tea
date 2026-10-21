@@ -207,6 +207,22 @@ else
     }
 }
 
+sys.loaders.add(function(modname, _) {
+    var filename = modname + '.tea'
+
+    if not micro.fs.exists(filename) {
+        filename = modname + '/init.tea'
+    }
+
+    if not micro.fs.exists(filename) {
+        error("unable to load '${modname}'")
+    }
+
+    return [filename, function(key) {
+        return loadstring(micro.fs.read(key), '=' + key)
+    }]
+})
+
 // -------------------------------------------------------------------------------
 // Init config
 // -------------------------------------------------------------------------------
