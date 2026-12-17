@@ -15,7 +15,7 @@ static void mouse_setVisible(tea_State* T)
 {
     bool visible = tea_check_bool(T, 0);
     GLFWwindow* window = spxeGetWindow();
-    glfwSetInputMode(window, GLFW_CURSOR, !visible ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL);
+    glfwSetInputMode(window, GLFW_CURSOR, !visible ? GLFW_CURSOR_HIDDEN : GLFW_CURSOR_NORMAL);
     tea_push_nil(T);
 }
 

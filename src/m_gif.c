@@ -101,7 +101,7 @@ static void gif_close(tea_State* T)
 static const tea_Methods reg[] = {
     {"new", "static", gif_new, 3, 1},
     {"update", "method", gif_update, 3, 0},
-    {"close", "method", gif_close, 0, 0},
+    {"close", "method", gif_close, 1, 0},
     {NULL}
 };
 
